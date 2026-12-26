@@ -1,25 +1,25 @@
 # =============================================================================
-# AI Food Image Recognition System — Python package requirements
-# Install with:  pip install -r requirements.txt
-# =============================================================================
-
-# Deep learning framework (used to build, train, and run the CNN models)
+# Streamlit app runtime requirements
+#
+# IMPORTANT: requires Python 3.9-3.12. TensorFlow 2.16.2 publishes no wheels
+# for Python 3.13/3.14. On Streamlit Community Cloud the Python version must be
+# chosen under "Advanced settings" at deploy time (it cannot be changed later,
+# and runtime.txt is ignored).
+#
 # Keras is intentionally not pinned separately - tensorflow installs the
 # matching Keras version it was built against.
+#
+# For running Food_Image_Recognition_Pipeline.ipynb, see requirements-notebook.txt
+# =============================================================================
+
+# Deep learning framework (loads and runs the trained CNN)
 tensorflow==2.16.2
 
-# Data handling
+# Array handling for image preprocessing (tensorflow 2.16 requires numpy<2)
 numpy==1.26.4
-pandas==2.3.3
 
-# Image handling
+# Image decoding and resizing
 Pillow==12.2.0
-
-# Machine learning utilities (train/test split, evaluation metrics)
-scikit-learn==1.7.2
-
-# Charts (sample images, training curves, confusion matrices)
-matplotlib==3.10.9
 
 # Web app interface
 streamlit==1.58.0

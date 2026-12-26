@@ -1,0 +1,16 @@
+# =============================================================================
+# Extra requirements for running Food_Image_Recognition_Pipeline.ipynb locally.
+# The deployed Streamlit app does not need these.
+#
+# Install with:  pip install -r requirements.txt -r requirements-notebook.txt
+# Requires Python 3.9-3.12 (see requirements.txt).
+# =============================================================================
+
+# Data handling
+pandas==2.3.3
+
+# Train/test split and evaluation metrics
+scikit-learn==1.7.2
+
+# Sample images, training curves, confusion matrices
+matplotlib==3.10.9
