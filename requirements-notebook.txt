@@ -3,14 +3,15 @@
 # The deployed Streamlit app does not need these.
 #
 # Install with:  pip install -r requirements.txt -r requirements-notebook.txt
-# Requires Python 3.9-3.12 (see requirements.txt).
+#
+# Left unpinned so they resolve on whichever Python you run the notebook with.
 # =============================================================================
 
 # Data handling
-pandas==2.3.3
+pandas
 
 # Train/test split and evaluation metrics
-scikit-learn==1.7.2
+scikit-learn
 
 # Sample images, training curves, confusion matrices
-matplotlib==3.10.9
+matplotlib

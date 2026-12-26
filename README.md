@@ -19,7 +19,7 @@ See [Food_Image_Recognition_Pipeline.ipynb](Food_Image_Recognition_Pipeline.ipyn
 
 ## Run locally
 
-Requires **Python 3.9-3.12** (TensorFlow 2.16.2 has no wheels for 3.13+).
+Requires **Python 3.12 or newer** (verified on 3.12 and 3.14).
 
 ```bash
 pip install -r requirements.txt
@@ -36,6 +36,6 @@ pip install -r requirements.txt -r requirements-notebook.txt
 
 ## Deploy
 
-Deployed on [Streamlit Community Cloud](https://share.streamlit.io) pointing at `food_classifier_app.py` on the `main` branch.
+Deployed on [Streamlit Community Cloud](https://share.streamlit.io) pointing at `food_classifier_app.py` on the `main` branch. No Python version override is needed - the pinned dependencies resolve on the Python 3.14 that Community Cloud currently provisions.
 
-When creating the app, open **Advanced settings** and set the Python version to **3.12**. Community Cloud defaults to a newer Python that TensorFlow 2.16.2 does not publish wheels for, and the Python version cannot be changed after the app is created (`runtime.txt` is ignored) - it requires deleting and redeploying the app.
+The model file is tracked directly in the repo (38 MB), so no external model download or storage is required at startup.

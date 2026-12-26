@@ -1,10 +1,13 @@
 # =============================================================================
 # Streamlit app runtime requirements
 #
-# IMPORTANT: requires Python 3.9-3.12. TensorFlow 2.16.2 publishes no wheels
-# for Python 3.13/3.14. On Streamlit Community Cloud the Python version must be
-# chosen under "Advanced settings" at deploy time (it cannot be changed later,
-# and runtime.txt is ignored).
+# This set is verified to work on Python 3.14 (what Streamlit Community Cloud
+# currently provisions) as well as 3.12. The earlier tensorflow==2.16.2 pin
+# published no wheels past cp312 and broke the Cloud build.
+#
+# The trained food_cnn_model.keras was saved with Keras 3.12.2 and has been
+# verified to load and predict identically under the Keras 3.16 that
+# tensorflow 2.22.1 installs.
 #
 # Keras is intentionally not pinned separately - tensorflow installs the
 # matching Keras version it was built against.
@@ -13,13 +16,13 @@
 # =============================================================================
 
 # Deep learning framework (loads and runs the trained CNN)
-tensorflow==2.16.2
+tensorflow==2.22.1
 
-# Array handling for image preprocessing (tensorflow 2.16 requires numpy<2)
-numpy==1.26.4
+# Array handling for image preprocessing
+numpy==2.5.5
 
 # Image decoding and resizing
-Pillow==12.2.0
+Pillow==12.3.0
 
 # Web app interface
 streamlit==1.58.0
