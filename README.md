@@ -1,0 +1,31 @@
+# Nigerian Food Image Classifier
+
+A CNN-based image classifier that identifies 8 food dishes from a photo, combining Nigerian dishes with foreign ones. Built with TensorFlow/Keras and served through a Streamlit app.
+
+**Live app:** _add Streamlit Cloud URL here after deploying_
+
+## Categories
+
+Afang Soup, Egusi Soup, Moi Moi, Rice and Stew, Pasta, Pizza, Sandwich, Waffles
+
+## Model
+
+- Custom CNN: 3x (Conv2D -> MaxPooling2D) blocks -> Flatten -> Dense(128) -> Dropout(0.5) -> Dense(softmax)
+- Input size: 128x128
+- Trained on 749 images (599 train / 150 test, stratified 80/20 split)
+- Data augmentation: horizontal flip, rotation, zoom, contrast jitter
+
+See [Food_Image_Recognition_Pipeline.ipynb](Food_Image_Recognition_Pipeline.ipynb) for the full training pipeline, and [model_info.json](model_info.json) for training parameters.
+
+## Run locally
+
+```bash
+pip install -r requirements.txt
+streamlit run food_classifier_app.py
+```
+
+Upload a JPG/PNG of a dish and the app returns the predicted category.
+
+## Deploy
+
+Deployed on [Streamlit Community Cloud](https://share.streamlit.io) pointing at `food_classifier_app.py` on the `main` branch.

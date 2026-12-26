@@ -1,0 +1,24 @@
+# =============================================================================
+# AI Food Image Recognition System — Python package requirements
+# Install with:  pip install -r requirements.txt
+# =============================================================================
+
+# Deep learning framework (used to build, train, and run the CNN models)
+tensorflow==2.16.2
+keras==3.12.2
+
+# Data handling
+numpy==1.26.4
+pandas==2.3.3
+
+# Image handling
+Pillow==12.2.0
+
+# Machine learning utilities (train/test split, evaluation metrics)
+scikit-learn==1.7.2
+
+# Charts (sample images, training curves, confusion matrices)
+matplotlib==3.10.9
+
+# Web app interface
+streamlit==1.58.0

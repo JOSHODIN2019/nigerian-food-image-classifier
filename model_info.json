@@ -1,0 +1,42 @@
+{
+  "model_name": "Custom CNN (3 Conv2D blocks) with Data Augmentation",
+  "dataset": {
+    "description": "8-class food image dataset combining Nigerian and foreign dishes",
+    "classes": [
+      "afang_soup",
+      "egusi",
+      "moi_moi",
+      "pasta",
+      "pizza",
+      "rice_and_stew",
+      "sandwich",
+      "waffles"
+    ],
+    "class_counts": {
+      "pizza": 115,
+      "pasta": 98,
+      "rice_and_stew": 96,
+      "egusi": 93,
+      "moi_moi": 91,
+      "sandwich": 87,
+      "afang_soup": 86,
+      "waffles": 83
+    },
+    "total_images": 749,
+    "train_images": 599,
+    "test_images": 150
+  },
+  "parameters": {
+    "image_size": [
+      128,
+      128
+    ],
+    "architecture": "Conv2D(32) -> Conv2D(64) -> Conv2D(128), each followed by MaxPooling2D; Flatten -> Dense(128) -> Dropout(0.5) -> Dense(softmax)",
+    "augmentation": "Random horizontal flip, rotation (0.1), zoom (0.1), contrast (0.1)",
+    "epochs": 25,
+    "batch_size": 16,
+    "optimizer": "Adam",
+    "loss": "categorical_crossentropy",
+    "train_test_split": "80% train / 20% test, stratified, random_state=42"
+  }
+}
