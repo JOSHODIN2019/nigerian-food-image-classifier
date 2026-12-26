@@ -4,8 +4,9 @@
 # =============================================================================
 
 # Deep learning framework (used to build, train, and run the CNN models)
+# Keras is intentionally not pinned separately - tensorflow installs the
+# matching Keras version it was built against.
 tensorflow==2.16.2
-keras==3.12.2
 
 # Data handling
 numpy==1.26.4
